@@ -17,8 +17,16 @@ python src/analisar_precos.py caminho/do/arquivo.csv
 
 O resultado fica em `outputs/precos_semanais.csv`. A coluna `inicio_semana` corresponde à segunda-feira da semana da coleta.
 
-## Próximas etapas
+## Gráficos e simulador
 
-- Visualizar a evolução semanal dos preços.
-- Comparar o custo por quilômetro com o consumo do veículo.
-- Automatizar a atualização e disponibilizar um painel interativo.
+```bash
+python src/comparar_combustiveis.py caminho/do/arquivo.csv --gasolina-km-l 12,5 --etanol-km-l 8,7
+```
+
+O PNG `outputs/comparacao_semanal.png` tem dois painéis: evolução dos preços medianos e diferença por litro entre gasolina comum e etanol. Semanas sem coletas aparecem como lacunas. Use `--grafico` para salvar em outro caminho.
+
+Os consumos do exemplo estão em km/l e devem ser substituídos pelo consumo do seu veículo. O simulador usa a semana mais recente do arquivo com os dois preços disponíveis e divide o preço mediano por litro pelo consumo em km/l. Ele imprime o custo por km e a economia estimada para 100 km. Se quiser gerar só o gráfico, dispense os dois parâmetros de consumo.
+
+## Próxima etapa
+
+Automatizar a atualização e disponibilizar um painel interativo.
