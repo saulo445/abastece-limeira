@@ -1,0 +1,14 @@
+Revenda;CNPJ da Revenda;Nome da Rua;Numero Rua;Complemento;Bairro;Cep;Produto;Data da Coleta;Valor de Venda;Valor de Compra;Unidade de Medida;Bandeira;Estado - Sigla;Municipio
+Posto Fictício A;00.000.000/0001-01;Rua A;100;;Centro;13000-000;GASOLINA;05/01/2026;5,00;;R$ / litro;Bandeira Fictícia; sp ; limeira
+Posto Fictício B;00.000.000/0001-02;Rua B;200;;Jardim;13000-001;gasolina;11/01/2026;6,00;;R$ / litro;Bandeira Fictícia;SP;LIMEIRA
+Posto Fictício A;00.000.000/0001-01;Rua A;100;;Centro;13000-000;ETANOL;05/01/2026;3,50;;R$ / litro;Bandeira Fictícia;SP;LIMEIRA
+Posto Fictício B;00.000.000/0001-02;Rua B;200;;Jardim;13000-001;ETANOL;07/01/2026;4,10;;R$ / litro;Bandeira Fictícia;SP;LIMEIRA
+Posto Fictício A;00.000.000/0001-01;Rua A;100;;Centro;13000-000;GASOLINA;12/01/2026;6,50;;R$ / litro;Bandeira Fictícia;SP;LIMEIRA
+Posto Fictício A;00.000.000/0001-01;Rua A;100;;Centro;13000-000;ETANOL;13/01/2026;4,55;;R$ / litro;Bandeira Fictícia;SP;LIMEIRA
+Posto de Outra Cidade;00.000.000/0001-03;Rua C;300;;Centro;13000-002;GASOLINA;12/01/2026;1,00;;R$ / litro;Bandeira Fictícia;SP;CAMPINAS
+Posto de Outro Estado;00.000.000/0001-04;Rua D;400;;Centro;20000-000;GASOLINA;12/01/2026;1,10;;R$ / litro;Bandeira Fictícia;RJ;LIMEIRA
+Posto Fictício A;00.000.000/0001-01;Rua A;100;;Centro;13000-000;DIESEL;12/01/2026;1,20;;R$ / litro;Bandeira Fictícia;SP;LIMEIRA
+Posto Fictício A;00.000.000/0001-01;Rua A;100;;Centro;13000-000;GASOLINA;31/02/2026;1,30;;R$ / litro;Bandeira Fictícia;SP;LIMEIRA
+Posto Fictício A;00.000.000/0001-01;Rua A;100;;Centro;13000-000;ETANOL;data inválida;1,40;;R$ / litro;Bandeira Fictícia;SP;LIMEIRA
+Posto Fictício A;00.000.000/0001-01;Rua A;100;;Centro;13000-000;GASOLINA;12/01/2026;0,00;;R$ / litro;Bandeira Fictícia;SP;LIMEIRA
+Posto Fictício A;00.000.000/0001-01;Rua A;100;;Centro;13000-000;ETANOL;12/01/2026;abc;;R$ / litro;Bandeira Fictícia;SP;LIMEIRA
