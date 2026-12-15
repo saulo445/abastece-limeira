@@ -27,7 +27,7 @@ O script baixa os seis meses do semestre e junta tudo em `dados/ca-2025-01.csv`.
 
 - Funciona para 2023 em diante e apenas para meses que a ANP já publicou.
 - Se o download falhar (por exemplo, erro 403 ou mês ainda não publicado), o script mostra uma mensagem com o link manual.
-- Alternativa: baixe um CSV da seção **Combustíveis automotivos** na [Série Histórica de Preços da ANP](https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis) e salve-o como `dados/ca-<ano>-0<semestre>.csv` (por exemplo, `dados/ca-2025-01.csv`).
+- Alternativa: baixe os arquivos da seção **Combustíveis automotivos** na [Série Histórica de Preços da ANP](https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis). Até 2022 a ANP publica `.zip` (extraia o CSV); de 2023 em diante cada link da seção "Gasolina e Etanol" é de **um mês**. Os scripts de análise e de painel aceitam qualquer CSV mensal diretamente (ou o CSV extraído do `.zip`), sem renomear.
 
 4. Gere a tabela semanal de Limeira:
 
@@ -35,7 +35,7 @@ O script baixa os seis meses do semestre e junta tudo em `dados/ca-2025-01.csv`.
 python src/analisar_precos.py dados/ca-2025-01.csv
 ```
 
-O resultado fica em `outputs/precos_semanais.csv`, com as colunas `inicio_semana` (segunda-feira da semana da coleta), `combustivel`, `preco_mediano` e `quantidade_coletas`.
+O resultado fica em `outputs/precos_semanais.csv`, com as colunas `inicio_semana` (segunda-feira da semana da coleta), `combustivel`, `preco_mediano` e `quantidade_coletas`. Use `--saida` para salvar em outro caminho.
 
 5. Gere o painel interativo:
 
