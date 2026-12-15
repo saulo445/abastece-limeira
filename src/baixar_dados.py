@@ -1,5 +1,4 @@
 import argparse
-import shutil
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -53,18 +52,33 @@ def baixar_dados(ano: int, semestre: int, pasta: Path = Path("dados")) -> Path:
     urls = [montar_url(ano, mes) for mes in range(primeiro_mes, primeiro_mes + 6)]
     destino = pasta / nome_arquivo(ano, semestre)
     pasta.mkdir(parents=True, exist_ok=True)
+    temporario = destino.with_suffix(".csv.part")
     try:
-        with destino.open("wb") as arquivo:
+        with temporario.open("wb") as arquivo:
             for i, url in enumerate(urls):
                 requisicao = Request(url, headers={"User-Agent": USER_AGENT})
                 with urlopen(requisicao, timeout=60) as resposta:
-                    if i > 0:
-                        resposta.readline()  # descarta o cabeçalho repetido
-                    shutil.copyfileobj(resposta, arquivo)
+                    conteudo = resposta.read()
+                if i > 0:
+                    conteudo = conteudo.partition(b"\n")[2]  # descarta o cabeçalho repetido
+                arquivo.write(conteudo)
+                if not conteudo.endswith(b"\n"):
+                    arquivo.write(b"\n")  # evita colar a última linha na primeira do mês seguinte
+        temporario.replace(destino)  # só troca o arquivo antigo quando tudo deu certo
     except BaseException:
-        destino.unlink(missing_ok=True)  # não deixa um CSV incompleto
+        temporario.unlink(missing_ok=True)
         raise
     return destino
+
+
+def mensagem_erro(motivo: str) -> str:
+    return (
+        f"Erro: {motivo}.\n"
+        f"Alternativa: baixe os arquivos em {LINK_DOWNLOAD_MANUAL}\n"
+        "Até 2022 a ANP publica .zip (extraia o CSV); de 2023 em diante cada link "
+        "da seção \"Gasolina e Etanol\" é de um mês.\n"
+        "Os scripts de análise e de painel aceitam esse CSV direto, sem renomear.\n"
+    )
 
 
 def main() -> None:
@@ -79,28 +93,14 @@ def main() -> None:
         destino = baixar_dados(args.ano, args.semestre)
     except HTTPError as erro:
         if erro.code == 403:
-            mensagem = "a ANP recusou o download automatizado (HTTP 403)."
+            motivo = "a ANP recusou o download automatizado (HTTP 403)"
         else:
-            mensagem = f"a ANP respondeu com erro HTTP {erro.code}."
-        parser.exit(
-            1,
-            f"Erro: {mensagem}\n"
-            f"Baixe o arquivo manualmente em {LINK_DOWNLOAD_MANUAL}\n"
-            f"e salve-o como dados/{nome_arquivo(args.ano, args.semestre)}.\n",
-        )
+            motivo = f"a ANP respondeu com erro HTTP {erro.code}"
+        parser.exit(1, mensagem_erro(motivo))
     except ValueError as erro:
-        parser.exit(
-            1,
-            f"Erro: {erro}.\n"
-            f"Baixe o arquivo manualmente em {LINK_DOWNLOAD_MANUAL}\n"
-            f"e salve-o como dados/{nome_arquivo(args.ano, args.semestre)}.\n",
-        )
+        parser.exit(1, mensagem_erro(str(erro)))
     except (URLError, OSError) as erro:
-        parser.exit(
-            1,
-            f"Erro: não foi possível baixar o arquivo: {erro}.\n"
-            f"Tente novamente ou baixe-o manualmente em {LINK_DOWNLOAD_MANUAL}.\n",
-        )
+        parser.exit(1, mensagem_erro(f"não foi possível baixar o arquivo: {erro}"))
 
     print(f"Arquivo salvo em {destino}")
 
