@@ -75,9 +75,9 @@ def mensagem_erro(motivo: str) -> str:
     return (
         f"Erro: {motivo}.\n"
         f"Alternativa: baixe os arquivos em {LINK_DOWNLOAD_MANUAL}\n"
-        "Até 2022 a ANP publica .zip (extraia o CSV); de 2023 em diante cada link "
-        "da seção \"Gasolina e Etanol\" é de um mês.\n"
-        "Os scripts de análise e de painel aceitam esse CSV direto, sem renomear.\n"
+        "Seção \"Combustíveis automotivos\" (semestral): .csv até 2021; .zip a partir de 2022 (extraia o CSV).\n"
+        "Seção \"Etanol Hidratado + Gasolina C\" (mensal): um .csv por mês, de 2023 em diante.\n"
+        "Os scripts de análise e de painel aceitam esses CSVs sem renomear.\n"
     )
 
 
